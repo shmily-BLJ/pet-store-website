@@ -11,6 +11,32 @@
 (function () {
   "use strict";
 
+  /* ---------- 0) 启用 JS 标记 + 滚动渐显（错峰） ---------- */
+  document.body.classList.add("has-js");
+  var reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add("in");
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    // 同一父级内的 reveal 元素依次错峰出现
+    var counters = {};
+    reveals.forEach(function (el) {
+      var key = el.parentElement;
+      counters[key] = (counters[key] || 0);
+      el.style.transitionDelay = (counters[key] * 80) + "ms";
+      counters[key]++;
+      io.observe(el);
+    });
+  } else {
+    // 不支持时直接显示，避免内容被隐藏
+    reveals.forEach(function (el) { el.classList.add("in"); });
+  }
+
   /* ---------- 1) 移动端菜单开合 ---------- */
   var navToggle = document.getElementById("navToggle");
   var navLinks = document.getElementById("navLinks");
