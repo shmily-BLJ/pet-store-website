@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  XX 宠物生活馆 · 纯前端单页展示站（AI 建站案例）
+  技术栈：HTML + CSS + JavaScript，无后端 / 无数据库 / 无登录支付
+  双击 index.html 即可在浏览器打开。
+  ------------------------------------------------------------
+  【替换提示】全站占位内容一览，搜索下列关键词即可批量替换：
+    XX 宠物生活馆  -> 你的店名
+    weixinhao      -> 你的微信号
+    XX市XX区XX路XX号 -> 你的店铺地址
+  图片均为 SVG 图标 / 占位色块，无任何外链，可自由改成真实照片。
+  ============================================================
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <!-- 移动端适配：宽度=设备宽度，初始缩放 1.0 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XX 宠物生活馆 · 专业洗护 · 美容 · 寄养</title>
+  <meta name="description" content="XX 宠物生活馆提供专业宠物洗护、美容造型与安心寄养，加微信预约到店不排队。" />
+  <!-- 样式表 -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body id="top">
+
+  <!-- ============================================================
+       1) 吸顶导航栏（滚动时固定在顶部）
+       ============================================================ -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <!-- 店名 + 爪印 Logo（SVG，无外链） -->
+      <a class="logo" href="#top" aria-label="返回顶部">
+        <svg class="logo-paw" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+          <circle cx="5.5" cy="13.5" r="2"></circle>
+          <circle cx="9.5" cy="9" r="2"></circle>
+          <circle cx="14.5" cy="9" r="2"></circle>
+          <circle cx="18.5" cy="13.5" r="2"></circle>
+          <path d="M12 13.5c-3 0-5 2-5 4.4 0 1.5 2 2.6 5 2.6s5-1.1 5-2.6c0-2.4-2-4.4-5-4.4z"></path>
+        </svg>
+        <span>XX 宠物生活馆</span>
+      </a>
+
+      <div class="nav-right">
+        <!-- 锚点导航：服务项目 / 价格表 / 到店环境 -->
+        <nav class="nav-links" id="navLinks">
+          <a href="#services">服务项目</a>
+          <a href="#prices">价格表</a>
+          <a href="#environment">到店环境</a>
+        </nav>
+
+        <!-- 微信预约按钮（data-wechat 标记，点击弹窗不跳链） -->
+        <button class="btn btn-wechat" data-wechat type="button">微信预约</button>
+
+        <!-- 移动端汉堡菜单按钮（仅小屏显示） -->
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="展开菜单" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================================================
+         2) Hero 首屏（有爱标语 + 环境图位 + 微信预约主按钮）
+         ============================================================ -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="hero-tag">专业 · 干净 · 有亲和力</p>
+          <h1 class="hero-title">把毛孩子<br />交给放心的人</h1>
+          <p class="hero-sub">
+            洗护、美容、寄养一站式服务。<br />
+            用心照顾每一个小生命，让您安心，让 TA 舒心。
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" data-wechat type="button">微信预约到店</button>
+            <a class="btn btn-ghost btn-lg" href="#prices">查看价格表</a>
+          </div>
+          <p class="hero-note">营业时间：周一至周日 09:00–20:00</p>
+        </div>
+
+        <!-- 环境图位：占位色块 + SVG 装饰（可替换为真实照片） -->
+        <div class="hero-visual" aria-label="店内环境示意图">
+          <div class="hero-blob hero-blob-1"></div>
+          <div class="hero-blob hero-blob-2"></div>
+          <div class="hero-card">
+            <svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
+              <!-- 太阳 -->
+              <circle cx="92" cy="28" r="12" fill="#FFD66B"></circle>
+              <!-- 房子/小店轮廓 -->
+              <path d="M60 18 18 46v52h84V46z" fill="#ffffff" stroke="#2FA88B" stroke-width="3" stroke-linejoin="round"></path>
+              <path d="M60 18 18 46h84z" fill="#2FA88B" opacity="0.15"></path>
+              <!-- 门 -->
+              <rect x="50" y="64" width="20" height="34" rx="4" fill="#2FA88B"></rect>
+              <!-- 爪印 -->
+              <g fill="#FFB3C1">
+                <circle cx="60" cy="80" r="3"></circle>
+                <circle cx="55" cy="76" r="2.4"></circle>
+                <circle cx="65" cy="76" r="2.4"></circle>
+              </g>
+            </svg>
+            <p class="hero-card-cap">店内实景 · 温馨明亮（示意图）</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3) 服务项目区（洗护 / 美容 / 寄养 三张卡片）
+         ============================================================ -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">服务项目</h2>
+          <p class="section-desc">每一项都为毛孩子的舒适与健康而设计</p>
+        </div>
+
+        <div class="card-grid">
+          <!-- 卡片 1：专业洗护 -->
+          <article class="card service-card">
+            <div class="service-icon icon-mint">
+              <!-- 水滴 / 洗浴 图标 -->
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.7 5.5 11a7.5 7.5 0 1 0 13 0z"></path>
+                <path d="M9 14c0 1.5 1.3 2.5 3 2.5s3-1 3-2.5"></path>
+              </svg>
+            </div>
+            <h3 class="card-title">专业洗护</h3>
+            <p class="card-text">
+              深层清洁 + 温和沐浴 + 吹干梳理，告别异味与打结，
+              洗完蓬松香香的回家。
+            </p>
+            <p class="card-meta"><span class="meta-label">适合宠物：</span>犬 / 猫（各体型）</p>
+            <ul class="selling">
+              <li>宠物专用沐浴露，温和不刺激</li>
+              <li>耳道清洁 + 肛周护理</li>
+              <li>吹水机快速干毛，拒绝感冒</li>
+            </ul>
+          </article>
+
+          <!-- 卡片 2：精致美容 -->
+          <article class="card service-card">
+            <div class="service-icon icon-pink">
+              <!-- 剪刀 图标 -->
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="6" cy="6" r="3"></circle>
+                <circle cx="6" cy="18" r="3"></circle>
+                <line x1="20" y1="4" x2="8.1" y2="15.9"></line>
+                <line x1="14.5" y1="14.5" x2="20" y2="20"></line>
+                <line x1="8.1" y1="8.1" x2="12" y2="12"></line>
+              </svg>
+            </div>
+            <h3 class="card-title">精致美容</h3>
+            <p class="card-text">
+              洗澡吹干 + 剪指甲 + 修毛造型，约 1.5～2 小时，
+              由资深美容师打造专属萌系造型。
+            </p>
+            <p class="card-meta"><span class="meta-label">适合宠物：</span>注重造型的犬 / 猫</p>
+            <ul class="selling">
+              <li> breed 标准造型 / 萌系造型可选</li>
+              <li>指甲打磨，不伤肉垫</li>
+              <li>美容前后对比拍照留存</li>
+            </ul>
+          </article>
+
+          <!-- 卡片 3：安心寄养 -->
+          <article class="card service-card">
+            <div class="service-icon icon-mint">
+              <!-- 小屋 / 寄养 图标 -->
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"></path>
+                <path d="M9 21v-7h6v7"></path>
+              </svg>
+            </div>
+            <h3 class="card-title">安心寄养</h3>
+            <p class="card-text">
+              独立通风笼位 + 每日遛放陪伴，
+              出差旅行也能放心把毛孩子交给我们。
+            </p>
+            <p class="card-meta"><span class="meta-label">适合宠物：</span>短期 / 长期托管</p>
+            <ul class="selling">
+              <li>24 小时监控，环境安全</li>
+              <li>每日视频报平安</li>
+              <li>专属饮食与喂药照料</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4) 价格表区（基础洗护 / 精致美容 / 寄养按天）
+         ============================================================ -->
+    <section class="section section-alt" id="prices">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">价格表</h2>
+          <p class="section-desc">透明标价，丰俭由人 · 具体以到店为准</p>
+        </div>
+
+        <div class="price-grid">
+          <!-- 基础洗护 -->
+          <div class="card price-card">
+            <h3 class="price-head">基础洗护</h3>
+            <p class="price-sub">洗澡 + 吹干 + 梳毛 + 基础清洁</p>
+            <ul class="price-list">
+              <li class="price-row">
+                <span class="price-name">小型犬 / 猫</span>
+                <span class="price-desc">体重 &lt; 10kg</span>
+                <span class="price-num">¥49</span>
+              </li>
+              <li class="price-row">
+                <span class="price-name">中型犬</span>
+                <span class="price-desc">10–25kg</span>
+                <span class="price-num">¥69</span>
+              </li>
+              <li class="price-row">
+                <span class="price-name">大型犬</span>
+                <span class="price-desc">&gt; 25kg</span>
+                <span class="price-num">¥89</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 精致美容 -->
+          <div class="card price-card price-card-feature">
+            <span class="price-badge">人气之选</span>
+            <h3 class="price-head">精致美容</h3>
+            <p class="price-sub">洗澡吹干 + 剪指甲 + 修毛造型（约 1.5–2 小时）</p>
+            <ul class="price-list">
+              <li class="price-row">
+                <span class="price-name">精致美容（小型）</span>
+                <span class="price-desc">体重 &lt; 10kg</span>
+                <span class="price-num">¥129</span>
+              </li>
+              <li class="price-row">
+                <span class="price-name">精致美容（中型）</span>
+                <span class="price-desc">10–25kg</span>
+                <span class="price-num">¥169</span>
+              </li>
+              <li class="price-row">
+                <span class="price-name">精致美容（大型）</span>
+                <span class="price-desc">&gt; 25kg</span>
+                <span class="price-num">¥219</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 寄养按天 -->
+          <div class="card price-card">
+            <h3 class="price-head">寄养按天</h3>
+            <p class="price-sub">独立笼位 + 每日遛放 + 视频报平安</p>
+            <ul class="price-list">
+              <li class="price-row">
+                <span class="price-name">小型犬 / 猫</span>
+                <span class="price-desc">/ 天</span>
+                <span class="price-num">¥89</span>
+              </li>
+              <li class="price-row">
+                <span class="price-name">中型犬</span>
+                <span class="price-desc">/ 天</span>
+                <span class="price-num">¥129</span>
+              </li>
+              <li class="price-row">
+                <span class="price-name">大型犬</span>
+                <span class="price-desc">/ 天</span>
+                <span class="price-num">¥169</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="price-foot">* 以上价格仅供参考，具体以到店实际体型和需求为准。</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5) 到店环境区（美容台 / 寄养区 / 洗护区 / 接待区 四图位）
+         ============================================================ -->
+    <section class="section" id="environment">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">到店环境</h2>
+          <p class="section-desc">干净、明亮、让毛孩子安心的空间</p>
+        </div>
+
+        <div class="env-grid">
+          <!-- 图位：美容台 -->
+          <figure class="env-item">
+            <div class="env-photo env-mint">
+              <svg viewBox="0 0 48 48" width="54" height="54" fill="none" stroke="#2FA88B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 30h32v8H8z"></path>
+                <path d="M14 30v-6M34 30v-6"></path>
+                <path d="M10 38v4M38 38v4"></path>
+                <circle cx="24" cy="16" r="6"></circle>
+              </svg>
+            </div>
+            <figcaption class="env-cap">专业美容台</figcaption>
+          </figure>
+
+          <!-- 图位：寄养区 -->
+          <figure class="env-item">
+            <div class="env-photo env-pink">
+              <svg viewBox="0 0 48 48" width="54" height="54" fill="none" stroke="#E78AA0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 22 24 12l14 10v16H10z"></path>
+                <path d="M19 38v-9h10v9"></path>
+              </svg>
+            </div>
+            <figcaption class="env-cap">舒适寄养区</figcaption>
+          </figure>
+
+          <!-- 图位：洗护区 -->
+          <figure class="env-item">
+            <div class="env-photo env-mint">
+              <svg viewBox="0 0 48 48" width="54" height="54" fill="none" stroke="#2FA88B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 10h16v6l4 22H12l4-22z"></path>
+                <path d="M12 22h24"></path>
+              </svg>
+            </div>
+            <figcaption class="env-cap">恒温洗护区</figcaption>
+          </figure>
+
+          <!-- 图位：接待区 -->
+          <figure class="env-item">
+            <div class="env-photo env-pink">
+              <svg viewBox="0 0 48 48" width="54" height="54" fill="none" stroke="#E78AA0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 30c0-8 6-14 14-14s14 6 14 14"></path>
+                <path d="M10 30h28v6H10z"></path>
+                <path d="M18 36v6M30 36v6"></path>
+              </svg>
+            </div>
+            <figcaption class="env-cap">温馨接待区</figcaption>
+          </figure>
+        </div>
+        <p class="env-foot">* 图为示意图，实际到店环境更温馨，欢迎预约参观。</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         6) 微信预约区（加微信预约，到店不排队）
+         ============================================================ -->
+    <section class="section booking" id="booking">
+      <div class="container booking-inner">
+        <div class="booking-card">
+          <h2 class="booking-title">加微信预约，到店不排队</h2>
+          <p class="booking-sub">
+            提前沟通毛孩子的情况，到店即可享受服务，免去现场等候。
+          </p>
+          <button class="btn btn-primary btn-lg" data-wechat type="button">点击获取微信号</button>
+          <p class="booking-tip">添加时备注「毛孩子名字 + 服务」更快通过哦～</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       7) 页脚（营业时间 + 地址占位）
+       ============================================================ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <svg class="logo-paw" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <circle cx="5.5" cy="13.5" r="2"></circle>
+          <circle cx="9.5" cy="9" r="2"></circle>
+          <circle cx="14.5" cy="9" r="2"></circle>
+          <circle cx="18.5" cy="13.5" r="2"></circle>
+          <path d="M12 13.5c-3 0-5 2-5 4.4 0 1.5 2 2.6 5 2.6s5-1.1 5-2.6c0-2.4-2-4.4-5-4.4z"></path>
+        </svg>
+        <span>XX 宠物生活馆</span>
+      </div>
+      <div class="footer-info">
+        <!-- 【替换提示】营业时间与地址占位 -->
+        <p><span class="footer-label">营业时间：</span>周一至周日 09:00–20:00</p>
+        <p><span class="footer-label">店铺地址：</span>XX市XX区XX路XX号</p>
+      </div>
+      <p class="footer-copy">© <span id="year">2026</span> XX 宠物生活馆 · 用心陪伴每一个小生命</p>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       微信预约弹窗（点击任意 data-wechat 触发，不跳链）
+       ============================================================ -->
+  <div class="wechat-modal" id="wechatModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-label="微信预约">
+      <button class="modal-close" id="modalClose" type="button" aria-label="关闭">×</button>
+      <div class="modal-icon">
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#2FA88B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.5-.6L3 21l1.7-4A8.4 8.4 0 1 1 21 11.5z"></path>
+          <circle cx="9" cy="11" r="1"></circle>
+          <circle cx="15" cy="11" r="1"></circle>
+        </svg>
+      </div>
+      <h3 class="modal-title">微信预约</h3>
+      <p class="modal-tip">请截图保存微信号，到店不排队～</p>
+      <!-- 【替换提示】微信号占位：把下面的 weixinhao 改成你的微信号 -->
+      <div class="wechat-id" id="wechatId">weixinhao</div>
+      <p class="modal-sub">添加时备注「毛孩子名字」更快通过哦</p>
+    </div>
+  </div>
+
+  <!-- 脚本 -->
+  <script src="script.js"></script>
+</body>
+</html>
