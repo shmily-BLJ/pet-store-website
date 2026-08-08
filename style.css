@@ -1,5 +1,5 @@
 /* ============================================================
-   小文文案工作室 · 宠物生活馆 · 样式表（frontend-design 优化版）
+   毛孩子宠物生活馆 · 样式表（frontend-design 优化版）
    设计规范（遵循 brief 硬约束）：
      - 背景奶白 #FFFDF7 / 主色薄荷绿 #2FA88B / 辅色浅粉 #FFB3C1
      - 卡片圆角 20px / 按钮圆角 999px（胶囊）
@@ -154,6 +154,12 @@ body.has-js .reveal.in { opacity: 1; transform: none; }
   border: 1px solid rgba(47, 168, 139, 0.10);
 }
 .hero-card-cap { margin-top: 14px; color: var(--muted); font-size: 14px; }
+/* Hero 实景照片：保持白色卡片圆角风格，图片填充裁切 */
+.hero-photo {
+  width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block;
+  border-radius: 18px;
+  outline: 1px solid rgba(0, 0, 0, 0.08); outline-offset: -1px;
+}
 /* 漂浮小徽章（签名细节） */
 .hero-badge {
   position: absolute; left: -18px; bottom: 34px;
@@ -246,14 +252,13 @@ body.has-js .reveal.in { opacity: 1; transform: none; }
 .env-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
 .env-item { text-align: center; }
 .env-photo {
-  aspect-ratio: 4 / 3; border-radius: var(--radius);
-  display: flex; align-items: center; justify-content: center;
+  width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block;
+  border-radius: var(--radius);
   box-shadow: var(--shadow); border: 1px solid rgba(47, 168, 139, 0.10);
+  outline: 1px solid rgba(0, 0, 0, 0.08); outline-offset: -1px;
   transition: transform .22s ease, box-shadow .22s ease;
 }
 .env-item:hover .env-photo { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
-.env-mint { background: linear-gradient(135deg, rgba(47, 168, 139, 0.16), rgba(47, 168, 139, 0.04)); }
-.env-pink { background: linear-gradient(135deg, rgba(255, 179, 193, 0.34), rgba(255, 179, 193, 0.10)); }
 .env-cap { margin-top: 14px; font-weight: 800; font-size: 15px; }
 .env-foot { text-align: center; color: var(--muted); font-size: 14px; margin-top: 26px; }
 
